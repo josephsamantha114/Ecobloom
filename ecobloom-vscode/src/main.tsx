@@ -1,7 +1,7 @@
 
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import EcoBloom from "./EcoBloom";
 import Navbar from "./components/Navbar";
 import UpcyclingIdeas from "./pages/UpcyclingIdeas";
@@ -27,7 +27,7 @@ function ComingSoon({ title }: { title: string }) {
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <HashRouter>
       <Navbar />
 
       <Routes>
@@ -43,6 +43,6 @@ createRoot(document.getElementById("root")!).render(
           element={<ComingSoon title="Sustainability Quiz" />}
         />
       </Routes>
-    </BrowserRouter>
+   </HashRouter>
   </React.StrictMode>
 );
