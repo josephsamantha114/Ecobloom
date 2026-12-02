@@ -1,5 +1,5 @@
-
 import { useState } from "react";
+import { Link } from "react-router-dom";
 // @ts-ignore CSS side-effect imports are resolved by the bundler.
 import "./Navbar.css";
 
@@ -16,9 +16,9 @@ export default function Navbar() {
 
   return (
     <header className="eco-navbar">
-      <a href="/" className="eco-logo">
+      <Link to="/" className="eco-logo">
         <span>✿</span> EcoBloom
-      </a>
+      </Link>
 
       <button
         className="eco-menu-button"
@@ -31,13 +31,13 @@ export default function Navbar() {
 
       <nav className={open ? "eco-links open" : "eco-links"}>
         {links.map((link) => (
-          <a
+          <Link
             key={link.name}
-            href={link.href}
+            to={link.href}
             onClick={() => setOpen(false)}
           >
             {link.name}
-          </a>
+          </Link>
         ))}
       </nav>
     </header>
