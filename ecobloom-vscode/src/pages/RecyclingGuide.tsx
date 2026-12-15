@@ -27,11 +27,11 @@ const BINS: Bin[] = [
     groups: [
       {
         title: "Plastic and sports gear",
-        items: ["Plastic wrap", "Plastic toys", "Sporting goods equipment"],
+        items: ["Plastic wrap", "Sporting goods equipment"],
       },
       {
         title: "Ceramics and kitchenware",
-        items: ["Dishes", "Glassware"],
+        items: ["Ceramic mugs", "Ceramic plates", "Clay flowerpots", "Fine china", "Porcelain plates", "Glassware", "Large vases"],
       },
       {
         title: "Hazardous waste",
@@ -48,14 +48,32 @@ const BINS: Bin[] = [
           "Used paper towels",
           "Used paper napkins",
           "Photographs",
-          "Wood",
+          "Wood (untreated)",
           "Yard waste",
           "Garden tools",
+          "Parchment paper",
+          "Laminated paper",
+          "Stickers",
+          "Plastic straws",
+          "Snack wrappers",
+          "Candy wrappers",
+          "Used bandages",
+          "Disposable diapers",
+          "Sanitary napkins",
+          "Used cotton swabs",
+          "Dental floss",
+          "Rubber bands",
+          "Latex gloves",
+          "Used kitchen sponges",
+          "Pens",
+          "Markers",
+          "Broken umbrellas",
+          "Correction tape",
         ],
       },
       {
         title: "Other non-recyclables",
-        items: ["Wax boxes", "Windows", "Mirrors"],
+        items: ["Wax boxes", "Windows", "Tempered glass", "Mirrors"],
       },
     ],
   },
@@ -64,20 +82,87 @@ const BINS: Bin[] = [
     name: "Recyclables",
     summary:
       "Materials that can be collected, processed, and made into new products.",
-    prep: "Clean or flatten before recycling.",
+    prep: "Clean or flatten before recycling. Check with local recycling rules to determine what may or may not be accepted. Large appliances, batteries, and pallets often need special collection",
     groups: [
       {
-        title: "Accepted items",
+        title: "Paper and cartons",
         items: [
           "Paper containers",
-          "Aluminum cans",
+          "Cereal boxes",
+          "Shoe boxes",
+          "Newspaper",
+          "Printer paper",
+          "Paper towel tubes",
+          "Milk cartons",
+          "Juice cartons",
+          "Paper egg cartons",
+        ],
+      },
+      {
+        title: "Plastics",
+        items: [
           "Plastic containers",
-          "Glass containers",
-          "Dry batteries",
+          "Plastic bottles (PET)",
+          "Plastic laundry detergent and soap jugs",
+          "Plastic yogurt and takeout tubs",
+          "Plastic jars",
+          "Plastic toys",
+          "Plastic egg cartons",
+        ],
+      },
+      {
+        title: "Metal and cookware",
+        items: [
+          "Aluminum cans",
+          "Aerosol cans",
+          "Aluminum takeout trays",
+          "Metal bottle caps and lids",
+          "Stainless steel pots and pans",
+          "Aluminum pots and pans",
+          "Iron pots and pans",
+        ],
+      },
+      {
+        title: "Glass",
+        items: ["Glass containers", "Wine bottles", "Jam jars"],
+      },
+      {
+        title: "Electronics and appliances",
+        items: [
           "Electronics",
+          "Laptops",
+          "Desktops",
+          "Monitors",
+          "Televisions",
+          "Printers",
+          "Keyboards",
+          "Computer mouse",
+          "Refrigerators",
+          "Washing machines",
+          "Microwaves",
+          "Toasters",
+          "Hairdryers",
+          "Hair straighteners",
+          "Curling irons",
+        ],
+      },
+      {
+        title: "Batteries and bulbs",
+        items: [
+          "Dry batteries",
+          "Rechargeable batteries",
+          "Lithium batteries",
           "Light bulbs",
+        ],
+      },
+      {
+        title: "Other",
+        items: [
           "Clean clothes",
           "DVDs and CDs",
+          "Cutting board",
+          "Wooden pallets",
+          "Wine corks",
         ],
       },
     ],
@@ -170,9 +255,8 @@ export default function RecyclingGuide() {
             <em>Give it another life.</em>
           </h1>
           <p className="rg-lede">
-            Recycling turns materials that would be thrown away into new
-            products. It benefits your community, the economy, and the
-            environment. Recycle only what you cannot reduce or reuse first.
+            Recycling turns materials that would be thrown away into new products. It benefits your community, the economy, and the environment. 
+            Recycle only what you cannot reduce or reuse first.
           </p>
         </div>
       </section>
@@ -281,8 +365,8 @@ export default function RecyclingGuide() {
       <section className="rg-loop" aria-labelledby="rg-loop-heading">
         <h2 id="rg-loop-heading">Close the loop when you shop</h2>
         <p className="rg-loop-intro">
-          You help close the recycling loop by buying products made from
-          recycled materials. When you go shopping, look for:
+          You help close the recycling loop by buying products made from recycled materials. 
+          When you go shopping, look for:
         </p>
         <dl>
           {LOOK_FOR.map((l) => (
