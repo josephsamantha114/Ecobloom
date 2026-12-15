@@ -174,4 +174,86 @@
   .ideas-heading {
     display: block;
   }
+
+  .ideas-have {
+  margin-top: 28px;
+}
+  
+.ideas-have h3 {
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.ideas-have p {
+  margin: 0 0 16px;
+  line-height: 1.6;
+  color: #597063;
+}
+
+.ideas-have-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+.have-chip {
+  border: none;
+  border-radius: 40px;
+  padding: 10px 18px;
+  background: #e8f0e5;
+  color: #183d2d;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.have-chip:hover {
+  background: #d4e6cf;
+}
+
+.have-chip.active {
+  background: #c5f277;
+}
+
+.have-chip.active:hover {
+  background: #b1e65c;
+}
+
+.have-chip:focus-visible,
+.have-clear:focus-visible {
+  outline: 2px solid #087f5b;
+  outline-offset: 3px;
+}
+
+.have-clear {
+  border: none;
+  background: none;
+  padding: 10px 6px;
+  color: #087f5b;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.idea-match {
+  display: block;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 30px;
+  background: #fff1cc;
+  color: #183d2d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.idea-match.complete {
+  background: #c5f277;
+}
+
+.ideas-empty {
+  margin: 8px 0 32px;
+  color: #597063;
+  line-height: 1.7;
+}
 }
