@@ -115,7 +115,7 @@ export default function UpcyclingIdeas() {
   const filtered = projects.filter(
     (project) =>
       category === "All" || project.category === category
-  );
+  )
 
   .map((project) => ({
       ...project,
