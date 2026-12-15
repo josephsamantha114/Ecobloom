@@ -13,6 +13,7 @@ const projects = [
     difficulty: "Easy",
     image: `${import.meta.env.BASE_URL}images/bottle-planter.jpg`,
     description: "Turn an empty bottle into a home for a small plant.",
+    uses: ["Plastic bottles (PET)"],
     materials: [
       "Clean plastic bottle",
       "Soil",
@@ -34,6 +35,7 @@ const projects = [
     difficulty: "Easy",
     image: `${import.meta.env.BASE_URL}images/glass-jar.jpg`,
     description: "Give an empty jar a new purpose on your desk.",
+     uses: ["Glass containers"],
     materials: [
       "Clean glass jar",
       "Ribbon or twine",
@@ -54,6 +56,7 @@ const projects = [
     difficulty: "Medium",
     image: `${import.meta.env.BASE_URL}images/tshirt-tote.jpg`,
     description: "Make a reusable shopping bag from an old T-shirt.",
+    uses: ["Clean clothes"],
     materials: [
       "Old T-shirt",
       "Fabric scissors",
@@ -74,6 +77,7 @@ const projects = [
     difficulty: "Easy",
     image: `${import.meta.env.BASE_URL}images/cardboard-organizer.jpg`,
     description: "Transform cardboard packaging into useful storage.",
+    uses: ["Cardboard boxes"],
     materials: [
       "Clean cardboard boxes",
       "Glue",
@@ -91,16 +95,39 @@ const projects = [
 ];
 
 const categories = ["All", "Plastic", "Glass", "Fabric", "Paper"];
+const allUses = Array.from(new Set(projects.flatMap((p) => p.uses))).sort();
 
 export default function UpcyclingIdeas() {
   const [category, setCategory] = useState("All");
   const [selectedId, setSelectedId] = useState<number | null>(null);
-
+  const [owned, setOwned] = useState<string[]>([]);
+  const toggleOwned = (material: string) => {
+    setOwned((prev) =>
+      prev.includes(material)
+        ? prev.filter((m) => m !== material)
+        : [...prev, material]
+    );
+    setSelectedId(null);
+  };
+  
+  const hasFilter = owned.length > 0;
+  
   const filtered = projects.filter(
     (project) =>
       category === "All" || project.category === category
   );
 
+  .map((project) => ({
+      ...project,
+      missing: project.uses.filter((m) => !owned.includes(m)),
+    }))
+
+  .filter(
+      (project) => !hasFilter || project.missing.length < project.uses.length
+    )
+
+   .sort((a, b) => (hasFilter ? a.missing.length - b.missing.length : 0));
+  
   return (
     <main className="ideas-page">
       <section className="ideas-hero">
@@ -128,6 +155,40 @@ export default function UpcyclingIdeas() {
           <p>{filtered.length} projects to explore</p>
         </div>
 
+          <div className="ideas-have">
+          <h3 id="ideas-have-heading">What do you already have?</h3>
+          <p>Select the materials you own and we'll suggest projects you can make.</p>
+
+           <div
+            className="ideas-have-chips"
+            role="group"
+            aria-labelledby="ideas-have-heading"
+            > {allUses.map((material) => (
+              <button
+                key={material}
+                type="button"
+                aria-pressed={owned.includes(material)}
+                className={
+                  owned.includes(material) ? "have-chip active" : "have-chip"
+                }
+                onClick={() => toggleOwned(material)}
+              >
+                {material}
+              </button>
+            ))}
+
+            {hasFilter && (
+              <button
+                type="button"
+                className="have-clear"
+                onClick={() => setOwned([])}
+              >
+                Clear selection
+              </button>
+            )}
+          </div>
+        </div>
+
         <div className="ideas-filters">
           {categories.map((item) => (
             <button
@@ -142,6 +203,13 @@ export default function UpcyclingIdeas() {
             </button>
           ))}
         </div>
+
+          {filtered.length === 0 && (
+          <p className="ideas-empty" aria-live="polite">
+            No projects match those materials yet. Try clearing a filter or
+            choosing a different category.
+          </p>
+        )}
 
         <div className="ideas-grid">
           {filtered.map((project) => (
@@ -158,6 +226,20 @@ export default function UpcyclingIdeas() {
                 <span className="idea-tag">
                   {project.category} · {project.difficulty}
                 </span>
+
+                {hasFilter && (
+                  <span
+                    className={
+                      project.missing.length === 0
+                        ? "idea-match complete"
+                        : "idea-match"
+                    }
+                  >
+                    {project.missing.length === 0
+                      ? "You have everything"
+                      : "Still need: " + project.missing.join(", ")}
+                  </span>
+                )}
 
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
