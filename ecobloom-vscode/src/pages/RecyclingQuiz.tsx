@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./RecyclingQuiz.css";
+import { Link } from "react-router-dom";
 
 interface Question {
   id: number;
@@ -332,12 +333,12 @@ export default function RecyclingQuiz() {
               <button type="button" className="qz-pill" onClick={restart}>
                 Retake the quiz
               </button>
-              <a href="/recycling" className="qz-link">
-                Review the recycling guide
-              </a>
-              <a href="/ideas" className="qz-link">
+             <Link to="/recycling" className="qz-link">
+               Review the recycling guide
+             </Link>
+              <Link to="/ideas" className="qz-link">
                 Explore upcycling ideas
-              </a>
+              </Link>
             </div>
           </div>
         )}
