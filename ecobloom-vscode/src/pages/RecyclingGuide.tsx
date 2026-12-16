@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-// @ts-ignore CSS side-effect imports are resolved by the bundler.
 import "./RecyclingGuide.css";
+import { Link } from "react-router-dom";
 
 type BinId = "general" | "recyclables" | "food";
 
@@ -384,9 +384,9 @@ export default function RecyclingGuide() {
           <br />
           <em>Recycle what is left.</em>
         </h2>
-        <a href="/ideas" className="rg-pill">
+        <Link to="/ideas" className="rg-pill">
           Explore upcycling ideas
-        </a>
+        </Link>
       </section>
     </main>
   );
