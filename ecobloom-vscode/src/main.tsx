@@ -38,10 +38,7 @@ createRoot(document.getElementById("root")!).render(
           path="/marketplace"
           element={<ComingSoon title="Marketplace" />}
         />
-        <Route
-          path="/quiz"
-          element={<ComingSoon title="Sustainability Quiz" />}
-        />
+        <Route path="/quiz" element={<RecyclingQuiz />} />
       </Routes>
    </HashRouter>
   </React.StrictMode>
