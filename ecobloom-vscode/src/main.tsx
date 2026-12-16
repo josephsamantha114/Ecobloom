@@ -6,6 +6,7 @@ import EcoBloom from "./EcoBloom";
 import Navbar from "./components/Navbar";
 import UpcyclingIdeas from "./pages/UpcyclingIdeas";
 import RecyclingGuide from "./pages/RecyclingGuide";
+import RecyclingQuiz from "./pages/RecyclingQuiz";
 
 function ComingSoon({ title }: { title: string }) {
   return (
